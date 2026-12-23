@@ -368,7 +368,12 @@ PRODUCT_SOONG_NAMESPACES += \
     $(LOCAL_PATH) \
     hardware/motorola \
     hardware/qcom-caf/sm8450-6.6 \
-    hardware/qcom/wlan/qcwcn/wpa_supplicant_8_lib
+    hardware/qcom/wlan/qcwcn/wpa_supplicant_8_lib \
+    vendor/qcom/opensource/audio-hal/st-hal
+
+# Sound trigger
+$(call soong_config_set,qtiaudio,headers_namespace,hardware/qcom-caf/sm8450-6.6)
+$(call soong_config_set,qtiaudio,libarpal_namespace,hardware/qcom-caf/sm8450-6.6)
 
 # Storage
 $(call inherit-product, $(SRC_TARGET_DIR)/product/emulated_storage.mk)
