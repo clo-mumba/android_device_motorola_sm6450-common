@@ -309,7 +309,6 @@ PRODUCT_PACKAGES += \
     FrameworksResCommon \
     FrameworksResTarget \
     LineageApertureAppCommon \
-    LineageSdkCommon \
     SettingsProviderResCommon \
     SystemUIResCommon \
     TelephonyResCommon \
