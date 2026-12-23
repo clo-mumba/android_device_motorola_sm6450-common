@@ -252,6 +252,7 @@ debug.stagefright.c2inputsurface=-1
 debug.stagefright.ccodec=4
 debug.stagefright.omx_default_rank=0
 media.c2.hal.selection=aidl
+ro.mediaserver.64b.enable=true
 
 # Perf
 ro.vendor.extension_library=libqti-perfd-client.so
