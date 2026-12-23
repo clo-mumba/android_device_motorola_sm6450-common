@@ -228,6 +228,9 @@ ENABLE_VENDOR_RIL_SERVICE := true
 include hardware/motorola/sepolicy/qti/SEPolicy.mk
 BOARD_VENDOR_SEPOLICY_DIRS += $(COMMON_PATH)/sepolicy/vendor
 
+# Thermal
+$(call soong_config_set,qti_thermal,netlink,true)
+
 # Verified Boot
 BOARD_AVB_ENABLE := true
 BOARD_AVB_MAKE_VBMETA_IMAGE_ARGS += --flags 3
