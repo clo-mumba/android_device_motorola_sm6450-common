@@ -1,0 +1,8 @@
+[
+  {
+    "remote": "github",
+    "repository": "Motorola-Parrot/android_hardware_motorola",
+    "target_path": "hardware/motorola",
+    "revision": "lineage-24.0"
+  }
+]
