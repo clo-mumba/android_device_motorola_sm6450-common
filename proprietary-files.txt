@@ -1057,6 +1057,5 @@ vendor/apex/com.google.android.widevine-12498615.apex
 vendor/etc/qcom_widevine_licenses.pfm
 
 # Wi-Fi
-vendor/bin/cnss-daemon
 vendor/etc/init/init.vendor.wlan.rc
 vendor/etc/wifi/vendor_cmd.xml
