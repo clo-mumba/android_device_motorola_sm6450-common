@@ -1,0 +1,2 @@
+allow vendor_location self:{ netlink_generic_socket netlink_route_socket } read;
+allow vendor_location vendor_qms_service:service_manager find;
