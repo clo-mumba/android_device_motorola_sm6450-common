@@ -24,10 +24,6 @@ namespace_imports = [
     "device/motorola/sm6450-common",
     "hardware/motorola",
     "hardware/qcom-caf/sm8450-6.6",
-    "hardware/qcom-caf/wlan",
-    "vendor/qcom/opensource/commonsys/display",
-    "vendor/qcom/opensource/commonsys-intf/display",
-    "vendor/qcom/opensource/dataservices",
 ]
 
 libs_add_vendor_suffix = (
