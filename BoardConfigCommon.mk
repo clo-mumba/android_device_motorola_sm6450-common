@@ -156,6 +156,7 @@ ENABLE_VENDOR_RIL_SERVICE := true
 # SELinux
 include hardware/motorola/sepolicy/qti/SEPolicy.mk
 BOARD_VENDOR_SEPOLICY_DIRS += $(COMMON_PATH)/sepolicy/vendor
+SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += $(COMMON_PATH)/sepolicy/private
 
 # Health
 TARGET_HEALTH_CHARGING_CONTROL_CHARGING_DISABLED := 1
