@@ -151,10 +151,6 @@ $(call soong_config_set,ufsbsg,ufsframework,bsg)
 ENABLE_VENDOR_RIL_SERVICE := true
 
 # SELinux
-TARGET_EXCLUDE_QCOM_SEPOLICY := true
-include device/qcom/sepolicy_vndr/sm8750/SEPolicy.mk
--include device/neoteric/sepolicy/qcom/sepolicy.mk
-include device/qcom/common/sepolicy/SEPolicy.mk
 include hardware/motorola/sepolicy/qti/SEPolicy.mk
 BOARD_VENDOR_SEPOLICY_DIRS += $(COMMON_PATH)/sepolicy/vendor
 
