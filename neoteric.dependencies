@@ -7,19 +7,19 @@
   },
   {
     "remote": "github",
-    "repository": "Motorola-Vespera/android_kernel_motorola_sm6450",
+    "repository": "clo-mumba/android_kernel_motorola_sm6450",
     "target_path": "kernel/motorola/sm6450",
     "revision": "17.0"
   },
   {
     "remote": "github",
-    "repository": "Motorola-Vespera/android_kernel_motorola_sm6450-devicetrees",
+    "repository": "clo-mumba/android_kernel_motorola_sm6450-devicetrees",
     "target_path": "kernel/motorola/sm6450-devicetrees",
     "revision": "17.0"
   },
   {
     "remote": "github",
-    "repository": "Motorola-Vespera/android_kernel_motorola_sm6450-modules",
+    "repository": "clo-mumba/android_kernel_motorola_sm6450-modules",
     "target_path": "kernel/motorola/sm6450-modules",
     "revision": "17.0"
   }
