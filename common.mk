@@ -361,7 +361,6 @@ PRODUCT_SOONG_NAMESPACES += \
     $(LOCAL_PATH) \
     hardware/motorola \
     hardware/qcom-caf/sm8450-6.6 \
-    hardware/qcom/wlan/qcwcn/wpa_supplicant_8_lib \
     vendor/qcom/opensource/audio-hal/st-hal
 
 # Sound trigger
