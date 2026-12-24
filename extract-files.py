@@ -33,8 +33,10 @@ libs_add_vendor_suffix = (
     "vendor.qti.hardware.dpmaidlservice-V1-ndk",
     "vendor.qti.hardware.fm-V1-ndk",
     "vendor.qti.hardware.fm@1.0",
+    "vendor.qti.hardware.perf2-V1-ndk",
     "vendor.qti.qccsyshal_aidl-V1-ndk",
     "vendor.qti.qccvndhal_aidl-V1-ndk",
+    "vendor.qti.qspmhal-V1-ndk",
 )
 
 
