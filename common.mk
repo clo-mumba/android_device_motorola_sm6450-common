@@ -230,7 +230,8 @@ PRODUCT_PACKAGES += \
 
 # Kernel
 PRODUCT_COPY_FILES += \
-    kernel/motorola/sm6450/modules.systemdlkm_blocklist.msm.parrot:$(TARGET_COPY_OUT_VENDOR_DLKM)/lib/modules/modules.blocklist.system_dlkm
+    $(KERNEL_PREBUILT_DIR)/Image:kernel \
+    $(KERNEL_PREBUILT_DIR)/system_dlkm/modules.blocklist.system_dlkm:$(TARGET_COPY_OUT_VENDOR_DLKM)/lib/modules/modules.blocklist.system_dlkm
 
 # Keymint
 PRODUCT_PACKAGES += \

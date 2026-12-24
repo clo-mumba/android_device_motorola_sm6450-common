@@ -51,9 +51,8 @@ BOARD_RAMDISK_USE_LZ4 := true
 
 # DTB / DTBO
 BOARD_INCLUDE_DTB_IN_BOOTIMG := true
-BOARD_USES_QCOM_MERGE_DTBS_SCRIPT := true
-TARGET_NEEDS_DTBOIMAGE := true
-TARGET_MERGE_DTBS_WILDCARD ?= parrot-moto-base*
+BOARD_PREBUILT_DTBIMAGE_DIR := $(KERNEL_PREBUILT_DIR)/dtbs
+BOARD_PREBUILT_DTBOIMAGE := $(KERNEL_PREBUILT_DIR)/dtbs/dtbo.img
 
 # Filesystem
 TARGET_FS_CONFIG_GEN := $(COMMON_PATH)/configs/config.fs
@@ -76,107 +75,34 @@ BOARD_BOOTCONFIG += \
     androidboot.vendor.qspa=true \
     sysctl.kernel.firmware_config.force_sysfs_fallback=1
 
-BOARD_KERNEL_IMAGE_NAME := Image
 BOARD_KERNEL_PAGESIZE := 4096
 BOARD_KERNEL_BASE := 0x00000000
-TARGET_KERNEL_VERSION := 6.6
 BOARD_USES_GENERIC_KERNEL_IMAGE := true
-
-TARGET_KERNEL_SOURCE := kernel/motorola/sm6450
-TARGET_KERNEL_CONFIG := \
-    gki_defconfig \
-    vendor/parrot_perf.config \
-    vendor/ext_config/moto-parrot.config \
-    vendor/ext_config/moto-parrot-$(PRODUCT_DEVICE).config
+TARGET_BOARD_KERNEL_HEADERS := $(KERNEL_PREBUILT_DIR)/kernel-headers
+TARGET_HAS_GENERIC_KERNEL_HEADERS := true
+TARGET_PREBUILT_KERNEL := $(KERNEL_PREBUILT_DIR)/Image
 
 # Kernel modules
-BOARD_VENDOR_KERNEL_MODULES_BLOCKLIST_FILE += \
-    $(TARGET_KERNEL_SOURCE)/modules.vendor_blocklist.msm.parrot \
-    $(DEVICE_PATH)/kernel/modules.blocklist
-BOARD_VENDOR_RAMDISK_KERNEL_MODULES_BLOCKLIST_FILE += $(BOARD_VENDOR_KERNEL_MODULES_BLOCKLIST_FILE)
+BOARD_DO_NOT_STRIP_VENDOR_MODULES := true
+BOARD_DO_NOT_STRIP_VENDOR_RAMDISK_MODULES := true
+
+BOARD_SYSTEM_KERNEL_MODULES := $(wildcard $(KERNEL_PREBUILT_DIR)/system_dlkm/*.ko)
+BOARD_VENDOR_KERNEL_MODULES := $(wildcard $(KERNEL_PREBUILT_DIR)/vendor_dlkm/*.ko)
+BOARD_VENDOR_RAMDISK_KERNEL_MODULES := $(wildcard $(KERNEL_PREBUILT_DIR)/vendor_ramdisk/*.ko)
+
+BOARD_VENDOR_KERNEL_MODULES_BLOCKLIST_FILE := $(KERNEL_PREBUILT_DIR)/vendor_dlkm/modules.blocklist
+BOARD_VENDOR_RAMDISK_KERNEL_MODULES_BLOCKLIST_FILE := $(KERNEL_PREBUILT_DIR)/vendor_ramdisk/modules.blocklist
 
 BOARD_VENDOR_KERNEL_MODULES_LOAD := \
     $(strip $(shell cat \
         $(COMMON_PATH)/kernel/modules.load.vendor_dlkm \
-       	$(DEVICE_PATH)/kernel/modules.load.vendor_dlkm))
+        $(DEVICE_PATH)/kernel/modules.load.vendor_dlkm))
 
 BOARD_VENDOR_RAMDISK_KERNEL_MODULES_LOAD := $(strip $(shell cat $(COMMON_PATH)/kernel/modules.load.vendor_boot))
 BOARD_VENDOR_RAMDISK_RECOVERY_KERNEL_MODULES_LOAD := \
     $(strip $(shell cat \
-       	$(COMMON_PATH)/kernel/modules.load.recovery \
-       	$(DEVICE_PATH)/kernel/modules.load.recovery))
-
-BOOT_KERNEL_MODULES += \
-    $(BOARD_VENDOR_RAMDISK_KERNEL_MODULES_LOAD) \
-    $(BOARD_VENDOR_RAMDISK_RECOVERY_KERNEL_MODULES_LOAD)
-SYSTEM_KERNEL_MODULES := $(strip $(shell cat $(COMMON_PATH)/kernel/modules.load.system_dlkm))
-
-TARGET_KERNEL_EXT_MODULE_ROOT := kernel/motorola/sm6450-modules
-TARGET_KERNEL_EXT_MODULES := \
-    qcom/opensource/mmrm-driver \
-    qcom/opensource/mm-drivers/msm_ext_display \
-    qcom/opensource/mm-drivers/sync_fence \
-    qcom/opensource/audio-kernel \
-    qcom/opensource/securemsm-kernel \
-    qcom/opensource/synx-kernel \
-    qcom/opensource/camera-kernel \
-    qcom/opensource/data-kernel/drivers/smem-mailbox \
-    qcom/opensource/datarmnet-ext/mem \
-    qcom/opensource/dataipa/drivers/platform/msm \
-    qcom/opensource/datarmnet/core \
-    qcom/opensource/datarmnet-ext/aps \
-    qcom/opensource/datarmnet-ext/offload \
-    qcom/opensource/datarmnet-ext/perf \
-    qcom/opensource/datarmnet-ext/perf_tether \
-    qcom/opensource/datarmnet-ext/sch \
-    qcom/opensource/datarmnet-ext/shs \
-    qcom/opensource/datarmnet-ext/wlan \
-    qcom/opensource/display-drivers/msm \
-    qcom/opensource/dsp-kernel \
-    qcom/opensource/graphics-kernel \
-    qcom/opensource/spu-kernel \
-    qcom/opensource/touch-drivers \
-    qcom/opensource/video-driver \
-    qcom/opensource/wlan/platform \
-    qcom/opensource/wlan/qcacld-3.0/.adrastea \
-    qcom/opensource/wlan/qcacld-3.0/.qca6490 \
-    qcom/opensource/wlan/qcacld-3.0/.qca6750 \
-    qcom/opensource/bt-kernel \
-    nxp/opensource/driver \
-    st/opensource/driver
-
-TARGET_KERNEL_EXT_MODULES += \
-    motorola/drivers/mmi_annotate \
-    motorola/drivers/mmi_info \
-    motorola/drivers/power/bm_adsp_ulog \
-    motorola/drivers/power/mmi_charger \
-    motorola/drivers/power/qti_glink_charger \
-    motorola/drivers/power/qpnp_adaptive_charge \
-    motorola/drivers/misc/utag \
-    motorola/drivers/mmi_relay \
-    motorola/drivers/misc/mmi_sys_temp \
-    motorola/drivers/sensors \
-    motorola/drivers/backlight/aw99703 \
-    motorola/drivers/backlight/ktd3136 \
-    motorola/drivers/misc/awinic/sarsensor \
-    motorola/drivers/misc/sx937x \
-    motorola/drivers/misc/stk501xx \
-    motorola/drivers/input/touchscreen/touchscreen_mmi \
-    motorola/drivers/input/touchscreen/chipone_tddi_v3_mmi \
-    motorola/drivers/input/touchscreen/focaltech_0flash_v2_mmi \
-    motorola/drivers/input/touchscreen/focaltech_touch_v3_4 \
-    motorola/drivers/input/touchscreen/goodix_berlin_mmi \
-    motorola/drivers/input/touchscreen/ili9882_mmi \
-    motorola/drivers/input/touchscreen/ilitek_v4_mmi \
-    motorola/drivers/input/misc/anc_fps_mmi \
-    motorola/drivers/input/misc/fpc_fps_mmi \
-    motorola/drivers/input/misc/goodix_fod_mmi \
-    motorola/drivers/wlan_antenna \
-    motorola/drivers/regulator/dio8015 \
-    motorola/drivers/regulator/wl2866d \
-    motorola/drivers/fm \
-    motorola/drivers/nfc/st21nfc \
-    motorola/drivers/ese/st54x
+        $(COMMON_PATH)/kernel/modules.load.recovery \
+        $(DEVICE_PATH)/kernel/modules.load.recovery))
 
 # Metadata
 BOARD_USES_METADATA_PARTITION := true
